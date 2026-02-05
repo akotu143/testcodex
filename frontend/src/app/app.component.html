@@ -1,0 +1,41 @@
+<div class="page">
+  <h1>Angular + Python E-commerce</h1>
+
+  <div class="layout">
+    <section>
+      <h2>Products</h2>
+      <div class="products">
+        <article *ngFor="let product of products" class="product-card">
+          <img [src]="product.image_url" [alt]="product.name" />
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <strong>${{ product.price }}</strong>
+          <button (click)="addToCart(product)">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <aside>
+      <h2>Cart</h2>
+      <p *ngIf="cart.length === 0">No products selected.</p>
+      <ul>
+        <li *ngFor="let item of cart">
+          {{ item.product.name }} × {{ item.quantity }}
+        </li>
+      </ul>
+      <p><strong>Total:</strong> ${{ cartTotal.toFixed(2) }}</p>
+
+      <h3>Checkout</h3>
+      <label>
+        Name
+        <input [(ngModel)]="customerName" />
+      </label>
+      <label>
+        Email
+        <input [(ngModel)]="customerEmail" type="email" />
+      </label>
+      <button (click)="checkout()">Place order</button>
+      <p class="message">{{ orderMessage }}</p>
+    </aside>
+  </div>
+</div>
